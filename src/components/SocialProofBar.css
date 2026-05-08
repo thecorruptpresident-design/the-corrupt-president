@@ -1,0 +1,66 @@
+.proof-bar {
+  background: linear-gradient(90deg, var(--black) 0%, #110e05 50%, var(--black) 100%);
+  border-top: 1px solid rgba(201, 168, 76, 0.2);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+  overflow: hidden;
+  padding: 1.1rem 0;
+  position: relative;
+  z-index: 2;
+}
+
+.proof-bar::before,
+.proof-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.proof-bar::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--black), transparent);
+}
+
+.proof-bar::after {
+  right: 0;
+  background: linear-gradient(-90deg, var(--black), transparent);
+}
+
+.proof-bar__track {
+  overflow: hidden;
+}
+
+.proof-bar__inner {
+  display: flex;
+  gap: 0;
+  white-space: nowrap;
+  animation: marquee 28s linear infinite;
+  will-change: transform;
+}
+
+.proof-bar__item {
+  font-family: var(--font-accent);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 0 2.5rem;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.proof-bar__item:nth-child(even) {
+  color: var(--gold-dark);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proof-bar__inner {
+    animation: none;
+  }
+}
